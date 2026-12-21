@@ -1,30 +1,15 @@
-const modal = document.querySelector("#modal");
-const openModal = document.querySelector(".header__update");
-const openModal1 = document.querySelector(".main__btn");
-const closeModal = document.querySelector(".modal__close");
+const modal = document.querySelector('#modal');
+const openButtons = document.querySelectorAll('.header__update, .main__btn');
+const closeButtons = document.querySelectorAll('.modal__close, .modal__update');
+const chips = document.querySelectorAll('.modal__chip');
 
-const modal24 = document.querySelector("#modal__24");
-const openModal24 = document.querySelector('#modal__btn24');
-const openModal12 = document.querySelector('#modal__btn12');
-const closeModal24 = document.querySelector('#modal__close24');
+openButtons.forEach((button) => button.addEventListener('click', () => modal.showModal()));
+closeButtons.forEach((button) => button.addEventListener('click', () => modal.close()));
 
-openModal.addEventListener("click", () => {
-  modal.showModal();
-});
-openModal1.addEventListener("click", () => {
-  modal.showModal();
-});
-closeModal.addEventListener("click", () => {
-  modal.close();
-});
-
-
-
-openModal12.addEventListener("click", () => {
-  modal24.close();
-  modal.showModal();
-});
-
-closeModal24.addEventListener("click", () => {
-  modal24.close();
+chips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const active = chip.getAttribute('aria-pressed') !== 'true';
+    chip.setAttribute('aria-pressed', String(active));
+    chip.classList.toggle('modal__chip_active', active);
+  });
 });
